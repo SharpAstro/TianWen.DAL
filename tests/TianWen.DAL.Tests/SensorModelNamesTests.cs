@@ -10,6 +10,8 @@ public class SensorModelNamesTests
     [InlineData("QHY585C", "IMX585")]
     [InlineData("SV705C", "IMX585")]
     [InlineData("ZWO ASI533MC Pro", "IMX533")]
+    [InlineData("QHYminiCam8M", "IMX585")]
+    [InlineData("QHYminiCam8C", "IMX585")]
     public void KnownNamesMapToTheirSensor(string productName, string expected)
     {
         Assert.True(SensorModelNames.TryGetSensorModel(productName, out var sensor));

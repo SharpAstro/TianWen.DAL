@@ -16,7 +16,7 @@ dotnet build
 dotnet build -c Release
 ```
 
-No test project exists in this repository.
+Tests: `dotnet test -c Release` (the `tests/TianWen.DAL.Tests` project, lookup tests for `SensorModelNames`). The root `TianWen.DAL.csproj` excludes `tests/**` via `DefaultItemExcludes`, because it sits at the repo root and its default globs would otherwise compile the test sources into the library.
 
 ## Architecture
 
