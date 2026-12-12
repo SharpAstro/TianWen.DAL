@@ -48,6 +48,9 @@ public static class SensorModelNames
         ["qhy461"] = "IMX461",
         ["qhy533"] = "IMX533",
         ["qhy585"] = "IMX585",
+        // QHY names the miniCam8 body QHYminiCam8M (GetQHYCCDModel), not QHY585, so the qhy585 key
+        // never matched it. One key covers the mono body and any colour one.
+        ["qhyminicam8"] = "IMX585",
         ["qhy600"] = "IMX455",
         // SVBONY (the SVBCameraSDK line; its SDK reports no sensor)
         ["sv605"] = "IMX533", // SV605CC and SV605MC share the die
