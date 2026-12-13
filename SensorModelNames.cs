@@ -114,7 +114,9 @@ public static class SensorModelNames
         sensorModel = null;
         if (string.IsNullOrWhiteSpace(productName)) return false;
 
-        var normalised = Normalise(productName);
+        // "antares" is removed first: the Ares keys ("aresc", "aresm") are substrings of it, and a
+        // letter after it (Antares Camera, Antares Mount) would otherwise fire them on another product.
+        var normalised = Normalise(productName).Replace("antares", string.Empty, StringComparison.Ordinal);
 
         foreach (var (key, die) in sortedEntries)
         {

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using TianWen.DAL;
 using Xunit;
 
@@ -65,6 +66,49 @@ public class SensorModelNamesTests
     {
         Assert.True(SensorModelNames.TryGetSensorModel(productName, out var sensor));
         Assert.Equal("IMX571", sensor);
+    }
+
+    [Fact]
+    public void RealTableLongestKeyWinsForEveryPairInEitherOrder()
+    {
+        var entries = SensorModelNames.Entries;
+        foreach (var a in entries)
+        {
+            foreach (var b in entries)
+            {
+                if (a.Key == b.Key || a.Die == b.Die) continue;
+                var name = a.Key + b.Key;
+                var expected = entries
+                    .Where(e => name.Contains(e.Key, System.StringComparison.Ordinal))
+                    .OrderByDescending(e => e.Key.Length).ThenBy(e => e.Key, System.StringComparer.Ordinal)
+                    .First().Die;
+                Assert.True(SensorModelNames.TryGetSensorModel(name, out var sensor), name);
+                Assert.Equal(expected, sensor);
+            }
+        }
+    }
+
+    [Fact]
+    [Trait("Category", "Invariant")]
+    public void EntriesAreSortedByLengthDescendingThenOrdinalKey()
+    {
+        var e = SensorModelNames.Entries;
+        for (var i = 1; i < e.Length; i++)
+        {
+            var (p, c) = (e[i - 1].Key, e[i].Key);
+            Assert.True(p.Length > c.Length || (p.Length == c.Length && string.CompareOrdinal(p, c) < 0), $"{p} before {c}");
+        }
+    }
+
+    [Fact]
+    public void EqualLengthKeysTieBreakOrdinallyWhateverTheWrittenOrder()
+    {
+        var a = SensorModelNames.Sort([("bbb", "B"), ("aaa", "A")]);
+        var b = SensorModelNames.Sort([("aaa", "A"), ("bbb", "B")]);
+        Assert.Equal(a, b);
+        Assert.Equal("aaa", a[0].Key);
+        Assert.True(SensorModelNames.TryGetSensorModel("aaabbb", a, out var s));
+        Assert.Equal("A", s);
     }
 
     [Fact]
@@ -153,6 +197,9 @@ public class SensorModelNamesTests
     [Theory]
     [InlineData("Antares focal reducer")]
     [InlineData("Antares")]
+    [InlineData("Antares Camera")]
+    [InlineData("Antares Mount")]
+    [InlineData("Antares M")]
     [InlineData("notAvailable")]
     [InlineData("Player One Apollo-M")]
     [InlineData("Seestar S30")]
