@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 TianWen.DAL is a vendor-neutral device access layer (DAL) for consumer astronomical hardware (CMOS cameras from ZWO, SvBony, etc.). It is a pure interface/abstraction library — no concrete implementations live here. Vendor-specific implementations exist in separate repositories under the SharpAstro organization.
 
-Published as a NuGet package (`TianWen.DAL`).
+Published as a NuGet package (`SharpAstro.TianWen.DAL`; up to 4.4 it was `TianWen.DAL`).
 
 ## Build Commands
 

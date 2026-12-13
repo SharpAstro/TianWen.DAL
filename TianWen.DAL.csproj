@@ -9,7 +9,10 @@
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <DebugType>embedded</DebugType>
-    <PackageId>TianWen.DAL</PackageId>
+    <!-- The package id carries the org prefix (SharpAstro/.github#20). Up to 4.4 it was
+         published as TianWen.DAL, deprecated on nuget.org in favour of this id; the move is why
+         5.0 is a major release. The assembly, the csproj and the namespace keep their names. -->
+    <PackageId>SharpAstro.TianWen.DAL</PackageId>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>Astronomy</PackageTags>
     <RepositoryUrl>https://github.com/SharpAstro/TianWen.DAL</RepositoryUrl>
