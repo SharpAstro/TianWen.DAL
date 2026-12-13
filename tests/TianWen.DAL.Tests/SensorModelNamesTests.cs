@@ -77,4 +77,89 @@ public class SensorModelNamesTests
         Assert.Equal("LONG", x);
         Assert.Equal("LONG", y);
     }
+
+    // One hand-written row per table entry, so a changed die fails a row.
+    [Theory]
+    [InlineData("ZWO ASI120MM Mini", "AR0130")]
+    [InlineData("ZWO ASI174MM", "IMX174")]
+    [InlineData("ZWO ASI178MC", "IMX178")]
+    [InlineData("ZWO ASI183MM Pro", "IMX183")]
+    [InlineData("ZWO ASI224MC", "IMX224")]
+    [InlineData("ZWO ASI2600MC Pro", "IMX571")]
+    [InlineData("ZWO ASI290MM", "IMX290")]
+    [InlineData("ZWO ASI294MC Pro", "IMX492")]
+    [InlineData("ZWO ASI385MC", "IMX385")]
+    [InlineData("ZWO ASI432MM", "IMX432")]
+    [InlineData("ZWO ASI462MC", "IMX462")]
+    [InlineData("ZWO ASI482MC", "IMX482")]
+    [InlineData("ZWO ASI533MC Pro", "IMX533")]
+    [InlineData("ZWO ASI585MC", "IMX585")]
+    [InlineData("ZWO ASI6200MM Pro", "IMX455")]
+    [InlineData("ZWO ASI662MC", "IMX662")]
+    [InlineData("ZWO ASI664MC", "IMX664")]
+    [InlineData("ZWO ASI676MC", "IMX676")]
+    [InlineData("ZWO ASI678MC", "IMX678")]
+    [InlineData("ZWO ASI715MC", "IMX715")]
+    [InlineData("ZWO ASI220MM Mini", "IMX662")]
+    [InlineData("ZWO ASI2400MC Pro", "IMX410")]
+    [InlineData("ZWO ASI1600MM Pro", "MN34230")]
+    [InlineData("Seestar S50", "IMX462")]
+    [InlineData("QHY183M", "IMX183")]
+    [InlineData("QHY268M", "IMX571")]
+    [InlineData("QHY294PROC", "IMX492")]
+    [InlineData("QHY410C", "IMX410")]
+    [InlineData("QHY461", "IMX461")]
+    [InlineData("QHY533M", "IMX533")]
+    [InlineData("QHY585C", "IMX585")]
+    [InlineData("QHYminiCam8M", "IMX585")]
+    [InlineData("QHY600M", "IMX455")]
+    [InlineData("QHY163M", "MN34230")]
+    [InlineData("SVBONY SV605CC", "IMX533")]
+    [InlineData("SVBONY SV705C", "IMX585")]
+    [InlineData("Player One Artemis-C", "IMX492")]
+    [InlineData("Player One Artemis-M Pro", "IMX492")]
+    [InlineData("Player One Poseidon-C Pro", "IMX571")]
+    [InlineData("Player One Zeus-M", "IMX455")]
+    [InlineData("Player One Ares-C Pro", "IMX533")]
+    [InlineData("Player One Ares-M", "IMX533")]
+    [InlineData("Player One Saturn-C", "IMX533")]
+    [InlineData("Player One Saturn-M SQR", "IMX533")]
+    [InlineData("Player One Uranus-C", "IMX585")]
+    [InlineData("Player One Xena-M", "IMX585")]
+    [InlineData("Player One Ceres-C", "IMX462")]
+    public void EveryTableEntryResolvesARealisticProductName(string productName, string expected)
+    {
+        Assert.True(SensorModelNames.TryGetSensorModel(productName, out var sensor), productName);
+        Assert.Equal(expected, sensor);
+    }
+
+    // Product cases of tianwen's FilterCurveDatabaseTests, curve names mapped to dies.
+    [Theory]
+    [InlineData("ZWO ASI294MM", "IMX492")]
+    [InlineData("ZWO ASI2600MM DUO", "IMX571")]
+    [InlineData("ZWO ASI183MM Pro", "IMX183")]
+    [InlineData("ZWO ASI462MC", "IMX462")]
+    [InlineData("SVBONY SV605MC", "IMX533")]
+    [InlineData("SV605CC", "IMX533")]
+    [InlineData("SV605MC Pro", "IMX533")]
+    [InlineData("Svbony Sv 605 CC", "IMX533")]
+    [InlineData("SVBony SV705C", "IMX585")]
+    public void TianWenProductCasesResolveToTheirDie(string productName, string expected)
+    {
+        Assert.True(SensorModelNames.TryGetSensorModel(productName, out var sensor), productName);
+        Assert.Equal(expected, sensor);
+    }
+
+    [Theory]
+    [InlineData("Antares focal reducer")]
+    [InlineData("Antares")]
+    [InlineData("notAvailable")]
+    [InlineData("Player One Apollo-M")]
+    [InlineData("Seestar S30")]
+    [InlineData("Atik Artemis HSC")]
+    public void ANameThatOnlyLooksLikeACameraResolvesNothing(string productName)
+    {
+        Assert.False(SensorModelNames.TryGetSensorModel(productName, out var sensor), productName);
+        Assert.Null(sensor);
+    }
 }
