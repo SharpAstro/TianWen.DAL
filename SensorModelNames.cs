@@ -47,6 +47,10 @@ public static class SensorModelNames
         ("asi715", "IMX715"),
         ("asi220", "IMX662"), // ASI220 shares IMX662
         ("asi2400", "IMX410"),
+        ("asi1600", "MN34230"), // ZWO ASI1600MM / MC (Pro / Cool), the Panasonic 4/3 16MP die
+        // ZWO Seestar S50. Keyed as seestars50, not bare "seestar": ZWO also sells an S30 line, and a
+        // bare key would give those a confidently wrong SENSOR card, which is worse than none.
+        ("seestars50", "IMX462"),
         // QHY
         ("qhy183", "IMX183"),
         ("qhy268", "IMX571"),
@@ -59,9 +63,30 @@ public static class SensorModelNames
         // never matched it. One key covers the mono body and any colour one.
         ("qhyminicam8", "IMX585"),
         ("qhy600", "IMX455"),
+        ("qhy163", "MN34230"), // QHY163M / C
         // SVBONY (the SVBCameraSDK line; its SDK reports no sensor)
         ("sv605", "IMX533"), // SV605CC and SV605MC share the die
         ("sv705", "IMX585"),
+        // Player One, whose product names carry no number and so no die.
+        // Artemis is qualified with the -C / -M suffix like Ares: Atik sold older Artemis-branded
+        // cameras (Artemis HSC and others), and a bare key would fire on those. The IMX492 is
+        // right for Player One only.
+        ("artemisc", "IMX492"),
+        ("artemism", "IMX492"),
+        ("poseidon", "IMX571"),
+        ("zeus", "IMX455"),
+        // Qualified with the model suffix rather than left bare: "ares" is a substring of "Antares",
+        // a brand and a star name, and a key that fires on the wrong product applies a confidently
+        // wrong die.
+        ("aresc", "IMX533"),
+        ("aresm", "IMX533"),
+        ("saturnc", "IMX533"),
+        ("saturnm", "IMX533"),
+        ("uranus", "IMX585"),
+        ("xena", "IMX585"),
+        ("ceresc", "IMX462"),
+        // Deliberately NOT keyed: Player One Apollo is IMX428 or IMX432 by model, so one token cannot
+        // answer. Sedna, Neptune, Mars and the Seestar S30 are not verified here.
     });
 
     internal static (string Key, string Die)[] Sort((string Key, string Die)[] entries)
